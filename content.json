@@ -1,17 +1,6 @@
-
 {
   "announcements": [],
-  "trivia": [
-    {
-      "id": "test-001",
-      "title": "Boot Hill Test",
-      "category": "Family Trivia",
-      "question": "Who runs the Boot Hill Fridge?",
-      "answer": "The family, of course!",
-      "date": "",
-      "photo": ""
-    }
-  ],
+  "trivia": [],
   "quotes": [],
   "mystery": [],
   "memories": [],
