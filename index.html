@@ -664,6 +664,18 @@ function randomQuestion() {
 displayQuestion("trivia");
 displayQuestion("nc");
 </script>
+/* BOOT HILL FRIDGE - CONNECTED CONTENT */
+
+async function connectBHF() {
+  try {
+    const response = await fetch("./content.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) throw new Error("Content file unavailable");
+
+    const content = await response.json();
+
 
 </body>
 </html>
