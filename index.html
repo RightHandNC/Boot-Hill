@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#35583d">
-<title>BHF - Boot Hill Fridge</title>
+<title>BHF - Boot Hill Family</title>
 
 <style>
 :root {
@@ -138,7 +138,7 @@ h3 { color: var(--red); }
 }
 
 .menu-card {
-  min-height: 105px;
+  min-height: 120px;
   padding: 18px 10px;
   border: 3px outset var(--gold);
   background: #e8eedf;
@@ -146,6 +146,7 @@ h3 { color: var(--red); }
   font-size: 18px;
   font-weight: bold;
   border-radius: 6px;
+  line-height: 1.5;
 }
 
 .menu-card:nth-child(2n) {
@@ -211,6 +212,28 @@ h3 { color: var(--red); }
 
 .hidden { display: none !important; }
 
+.placeholder {
+  background: #f3ebd8;
+  border: 2px dashed var(--gold);
+  padding: 24px;
+  text-align: center;
+  margin: 14px 0;
+  border-radius: 5px;
+}
+
+.photo-placeholder {
+  min-height: 160px;
+  background: #e5dac0;
+  border: 3px dashed var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  margin: 12px 0;
+  color: var(--brown);
+}
+
 footer {
   background: var(--green);
   color: var(--cream);
@@ -236,31 +259,36 @@ footer {
 <body>
 
 <header>
-  <div class="tagline">WELCOME TO OUR LITTLE CORNER OF PINEY CREEK</div>
+  <div class="tagline">WELCOME TO OUR LITTLE CORNER OF THE INTERNET</div>
   <h1>BHF</h1>
-  <p>Boot Hill • Est. 2026</p>
+  <p>Boot Hill Family • Established 2026</p>
 </header>
 
 <div class="notice">
   ★ HOWDY, INTERNET TRAVELER! ★
-  <br>You've found your way to the refrigerator. Take a moment!
+  <br>You've found BHF. Make yourself at home!
 </div>
 
 <nav aria-label="Main navigation">
   <button class="nav-button" onclick="showPage('home')">HOME</button>
   <button class="nav-button" onclick="showPage('trivia')">TRIVIA</button>
-  <button class="nav-button" onclick="showPage('family')">FAMILY STUFF</button>
-  <button class="nav-button" onclick="showPage('memories')">MEMORY LANE</button>
+  <button class="nav-button" onclick="showPage('guess')">GUESS WHO (OR WHAT)</button>
+  <button class="nav-button" onclick="showPage('memories')">MEMORY LANE & FAMILY FILES</button>
+  <button class="nav-button" onclick="showPage('nc')">NC GEOGRAPHY</button>
+  <button class="nav-button" onclick="showPage('surprise')">SURPRISE ME!</button>
 </nav>
 
 <main>
 
+<!-- HOME -->
+
 <section id="home" class="page">
   <div class="panel welcome">
-    <div class="stamp">100% GARDNER FAMILY APPROVED*</div>
-    <h2>Well, look who's hungry (for knowledge)!</h2>
+    <div class="stamp">100% FAMILY APPROVED*</div>
+    <h2>Well, look who wandered in!</h2>
     <p>
-      Welcome to the official headquarters of Boot Hill.
+      Welcome to BHF, the unofficial headquarters of our
+      little corner of the Appalachian Mountains.
     </p>
     <p>
       Browse around, test your knowledge, revisit a memory,
@@ -271,25 +299,34 @@ footer {
 
   <div class="panel">
     <h2>Where would you like to wander?</h2>
+
     <div class="menu-grid">
+
       <button class="menu-card" onclick="showPage('trivia')">
-        <br>GENERAL TRIVIA
+        🧠<br>TRIVIA
+        <br><small>General & Family Questions</small>
       </button>
-      <button class="menu-card" onclick="showPage('family')">
-        <br>FAMILY QUESTIONS
+
+      <button class="menu-card" onclick="showPage('guess')">
+        🔎<br>GUESS WHO (OR WHAT)
+        <br><small>Quotes & Mystery Photos</small>
       </button>
+
       <button class="menu-card" onclick="showPage('memories')">
-        <br>MEMORY LANE
+        📷<br>MEMORY LANE & FAMILY FILES
+        <br><small>Photos, Stories & Family History</small>
       </button>
-      <button class="menu-card" onclick="randomQuestion()">
-        <br>SURPRISE ME!
+
+      <button class="menu-card" onclick="showPage('nc')">
+        🗺️<br>NC GEOGRAPHY
+        <br><small>Explore North Carolina</small>
       </button>
-      <button class="menu-card" onclick="showPage('family')">
-        <br>GUESS WHO?
+
+      <button class="menu-card" onclick="showPage('surprise')">
+        🎲<br>SURPRISE ME!
+        <br><small>You never know what you'll find</small>
       </button>
-      <button class="menu-card" onclick="showPage('memories')">
-        <br>NC GEOGRAPHY
-      </button>
+
     </div>
   </div>
 
@@ -304,130 +341,270 @@ footer {
   </div>
 </section>
 
+<!-- TRIVIA -->
+
 <section id="trivia" class="page hidden">
   <div class="panel">
-    <h2>General Trivia Department</h2>
-    <p>Random knowledge from all around this big ol' world.</p>
-    <div id="general-question" class="question">
-      <p class="small-note">QUESTION OF THE MOMENT</p>
-      <div id="general-text" class="question-text"></div>
-      <div id="general-answer" class="answer" aria-live="polite"></div>
+    <h2>The Trivia Department</h2>
+    <p>
+      A little general knowledge, a little family knowledge,
+      and a whole lot of things you may or may not know.
+    </p>
+
+    <div class="question">
+      <p id="trivia-category" class="small-note"></p>
+      <div id="trivia-text" class="question-text"></div>
+      <div id="trivia-answer" class="answer" aria-live="polite"></div>
     </div>
+
     <div class="controls">
-      <button class="big-button" onclick="reveal('general')">REVEAL ANSWER</button>
-      <button class="big-button secondary" onclick="nextQuestion('general')">NEXT QUESTION</button>
+      <button class="big-button" onclick="reveal('trivia')">
+        REVEAL ANSWER
+      </button>
+      <button class="big-button secondary" onclick="nextQuestion('trivia')">
+        NEXT QUESTION
+      </button>
     </div>
   </div>
 </section>
 
-<section id="family" class="page hidden">
+<!-- GUESS WHO OR WHAT -->
+
+<section id="guess" class="page hidden">
   <div class="panel">
-    <h2>The Family Question Department</h2>
+    <h2>Guess Who (or What)?</h2>
     <p>
-      Questions about the people, places, traditions,
-      and stories that make this family ours.
+      A collection of family sayings, questionable quotes,
+      mystery photographs, and things that might look familiar.
     </p>
+
     <div class="question">
-      <p class="small-note">FAMILY QUESTION OF THE MOMENT</p>
-      <div id="family-text" class="question-text"></div>
-      <div id="family-answer" class="answer" aria-live="polite"></div>
+      <h3>WHO SAID THAT?</h3>
+      <div id="quote-text" class="question-text"></div>
+      <div id="quote-answer" class="answer" aria-live="polite"></div>
+      <button class="big-button" onclick="reveal('quote')">
+        REVEAL WHO SAID IT
+      </button>
     </div>
-    <div class="controls">
-      <button class="big-button" onclick="reveal('family')">REVEAL ANSWER</button>
-      <button class="big-button secondary" onclick="nextQuestion('family')">NEXT QUESTION</button>
+
+    <div class="question">
+      <h3>WHAT ARE WE LOOKING AT?</h3>
+      <div class="photo-placeholder">
+        <div>
+          <div style="font-size:42px;">📷</div>
+          <strong>MYSTERY PHOTO GOES HERE</strong>
+          <p class="small-note">
+            We'll add zoomed-in family photographs here.
+          </p>
+        </div>
+      </div>
+      <div id="photo-answer" class="answer" aria-live="polite">
+        The answer will go here when we add the first mystery photo.
+      </div>
+      <button class="big-button" onclick="reveal('photo')">
+        REVEAL THE MYSTERY
+      </button>
     </div>
+
     <p class="small-note">
-      Family questions will be customized with your own
-      family facts and stories as we build BHF.
+      Family quotes and mystery photos will be added as we collect them.
     </p>
   </div>
 </section>
+
+<!-- MEMORY LANE AND FAMILY FILES -->
 
 <section id="memories" class="page hidden">
   <div class="panel">
-    <h2>The Memory Bank</h2>
+    <h2>Memory Lane & Family Files</h2>
     <p>
-      A place for old photographs, family stories,
-      vacation memories, and things worth remembering.
+      The family archives. A place for old photographs,
+      stories, vacations, traditions, milestones,
+      and things worth remembering.
     </p>
-    <h3>Under construction!</h3>
+
+    <div class="placeholder">
+      <h3>📸 THE PHOTO ALBUM</h3>
+      <p>Old pictures, new pictures, and everything in between.</p>
+      <p class="small-note">Our family photo collection will go here.</p>
+    </div>
+
+    <div class="placeholder">
+      <h3>📜 THE FAMILY FILES</h3>
+      <p>
+        Stories, family history, memorable events,
+        and interesting facts about the people around here.
+      </p>
+      <p class="small-note">Family stories will go here.</p>
+    </div>
+
+    <div class="placeholder">
+      <h3>🗓️ REMEMBER WHEN?</h3>
+      <p>
+        Special occasions, old vacations,
+        holidays, and moments we don't want to forget.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- NORTH CAROLINA GEOGRAPHY -->
+
+<section id="nc" class="page hidden">
+  <div class="panel">
+    <h2>North Carolina Geography</h2>
     <p>
-      This section is waiting for its first collection
-      of family memories.
+      From the mountains to the coast, let's see
+      how much you know about the Old North State!
     </p>
-    <div class="stamp">COMING SOON</div>
+
+    <div class="question">
+      <p id="nc-category" class="small-note">NORTH CAROLINA QUESTION</p>
+      <div id="nc-text" class="question-text"></div>
+      <div id="nc-answer" class="answer" aria-live="polite"></div>
+    </div>
+
+    <div class="controls">
+      <button class="big-button" onclick="reveal('nc')">
+        REVEAL ANSWER
+      </button>
+      <button class="big-button secondary" onclick="nextQuestion('nc')">
+        NEXT QUESTION
+      </button>
+    </div>
+
+    <div class="placeholder">
+      <h3>WELCOME TO THE OLD NORTH STATE!</h3>
+      <p>
+        We'll eventually explore mountain towns,
+        rivers, waterfalls, counties, landmarks,
+        state parks, and places across North Carolina.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SURPRISE ME -->
+
+<section id="surprise" class="page hidden">
+  <div class="panel welcome">
+    <div class="stamp">YOU NEVER KNOW!</div>
+    <h2>Well, this is unexpected...</h2>
+    <p>
+      Want a random question from somewhere in BHF?
+      Let's see what turns up.
+    </p>
+
+    <div class="question">
+      <p id="surprise-category" class="small-note"></p>
+      <div id="surprise-text" class="question-text">
+        Ready for something random?
+      </div>
+      <div id="surprise-answer" class="answer" aria-live="polite"></div>
+    </div>
+
+    <div class="controls" style="justify-content:center;">
+      <button class="big-button" onclick="randomQuestion()">
+        SURPRISE ME AGAIN!
+      </button>
+      <button class="big-button secondary" onclick="reveal('surprise')">
+        REVEAL ANSWER
+      </button>
+    </div>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <div>★ BOOT HILL FRIDGE® ★</div>
+  <div>★ BHF • BOOT HILL FAMILY ★</div>
+  <div>Made with family, curiosity, and questionable internet taste.</div>
   <div>Y'all come back now!</div>
 </footer>
 
 <script>
 const questions = {
-  general: [
+  trivia: [
     {
+      category: "GENERAL TRIVIA",
       q: "What is the largest ocean on Earth?",
       a: "The Pacific Ocean!"
     },
     {
+      category: "GENERAL TRIVIA",
       q: "How many sides does a hexagon have?",
       a: "Six sides."
     },
     {
+      category: "GENERAL TRIVIA",
       q: "What is the only mammal capable of true flight?",
       a: "The bat."
     },
     {
+      category: "GENERAL TRIVIA",
       q: "Which planet is famous for its rings?",
       a: "Saturn."
+    },
+    {
+      category: "GENERAL TRIVIA",
+      q: "How many hearts does an octopus have?",
+      a: "Three hearts!"
+    },
+    {
+      category: "GENERAL TRIVIA",
+      q: "What is the fastest land animal?",
+      a: "The cheetah."
+    },
+    {
+      category: "FAMILY TRIVIA",
+      q: "Who in the family is most likely to tell a story that takes an hour?",
+      a: "That's for the family to decide!"
+    },
+    {
+      category: "FAMILY TRIVIA",
+      q: "What is one family tradition everyone remembers?",
+      a: "Think about the traditions that make your family special."
+    },
+    {
+      category: "FAMILY TRIVIA",
+      q: "Which family member is most likely to be found in the kitchen?",
+      a: "There's probably a strong debate about this one."
+    },
+    {
+      category: "FAMILY TRIVIA",
+      q: "What is a favorite place the family has visited together?",
+      a: "Share the memory with everyone!"
+    }
+  ],
+
+  nc: [
+    {
+      q: "What is the highest mountain east of the Mississippi River?",
+      a: "Mount Mitchell, located in western North Carolina!"
+    },
+    {
+      q: "What ocean borders North Carolina?",
+      a: "The Atlantic Ocean."
+    },
+    {
+      q: "What are the three major geographic regions of North Carolina?",
+      a: "The Mountains, the Piedmont, and the Coastal Plain."
     },
     {
       q: "What is the capital of North Carolina?",
       a: "Raleigh."
     },
     {
-      q: "How many hearts does an octopus have?",
-      a: "Three hearts!"
-    },
-    {
-      q: "What is the fastest land animal?",
-      a: "The cheetah."
-    },
-    {
-      q: "What is the name of the process plants use to make food from sunlight?",
-      a: "Photosynthesis."
-    }
-  ],
-
-  family: [
-    {
-      q: "Who in the family is most likely to tell a story that takes an hour?",
-      a: "That's for the family to decide!"
-    },
-    {
-      q: "What is one family tradition everyone remembers?",
-      a: "Think about the traditions that make your family special."
-    },
-    {
-      q: "Which family member is most likely to be found in the kitchen?",
-      a: "There's probably a strong debate about this one."
-    },
-    {
-      q: "What is a favorite place the family has visited together?",
-      a: "Share the memory with everyone!"
-    },
-    {
-      q: "What food reminds everyone of home?",
-      a: "Hopefully somebody is making it soon."
+      q: "What famous chain of barrier islands lies off the North Carolina coast?",
+      a: "The Outer Banks."
     }
   ]
 };
 
-const current = { general: 0, family: 0 };
+const current = {
+  trivia: 0,
+  nc: 0
+};
 
 function showPage(id) {
   document.querySelectorAll(".page").forEach(page => {
@@ -440,6 +617,12 @@ function showPage(id) {
 
 function displayQuestion(type) {
   const item = questions[type][current[type]];
+
+  if (type === "trivia") {
+    document.getElementById("trivia-category").textContent =
+      item.category;
+  }
+
   document.getElementById(type + "-text").textContent = item.q;
   document.getElementById(type + "-answer").textContent = item.a;
   document.getElementById(type + "-answer").classList.remove("visible");
@@ -450,21 +633,32 @@ function reveal(type) {
 }
 
 function nextQuestion(type) {
-  current[type] = (current[type] + 1) % questions[type].length;
+  current[type] =
+    (current[type] + 1) % questions[type].length;
+
   displayQuestion(type);
 }
 
 function randomQuestion() {
-  const type = Math.random() < 0.5 ? "general" : "family";
-  current[type] = Math.floor(Math.random() * questions[type].length);
-  displayQuestion(type);
-  showPage(type);
+  const types = ["trivia", "nc"];
+  const type = types[Math.floor(Math.random() * types.length)];
+
+  const index = Math.floor(Math.random() * questions[type].length);
+  const item = questions[type][index];
+
+  document.getElementById("surprise-category").textContent =
+    type === "nc" ? "NORTH CAROLINA SURPRISE" : item.category;
+
+  document.getElementById("surprise-text").textContent = item.q;
+  document.getElementById("surprise-answer").textContent = item.a;
+  document.getElementById("surprise-answer").classList.remove("visible");
+
+  showPage("surprise");
 }
 
-displayQuestion("general");
-displayQuestion("family");
+displayQuestion("trivia");
+displayQuestion("nc");
 </script>
 
 </body>
 </html>
-
