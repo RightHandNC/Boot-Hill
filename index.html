@@ -337,14 +337,11 @@ footer {
   </div>
 
   <div class="panel">
-    <h2>Today's Important Announcement</h2>
-    <p>
-      If you're reading this, congratulations!
-      You have successfully found something to do
-      while standing in front of the refrigerator.
-    </p>
-    <p>Now go explore. There's probably something interesting here.</p>
+  <h2>Today's Important Announcement</h2>
+  <div id="announcement-list">
+    <p>Loading announcements...</p>
   </div>
+</div>
 </section>
 
 <!-- TRIVIA -->
@@ -386,30 +383,13 @@ footer {
 
     <div class="question">
       <h3>WHO SAID THAT?</h3>
-      <div id="quote-text" class="question-text"></div>
-      <div id="quote-answer" class="answer" aria-live="polite"></div>
+      <div id="quote-list"></div>
       <button class="big-button" onclick="reveal('quote')">
         REVEAL WHO SAID IT
       </button>
     </div>
 
-    <div class="question">
-      <h3>WHAT ARE WE LOOKING AT?</h3>
-      <div class="photo-placeholder">
-        <div>
-          <div style="font-size:42px;">📷</div>
-          <strong>MYSTERY PHOTO GOES HERE</strong>
-          <p class="small-note">
-            We'll add zoomed-in family photographs here.
-          </p>
-        </div>
-      </div>
-      <div id="photo-answer" class="answer" aria-live="polite">
-        The answer will go here when we add the first mystery photo.
-      </div>
-      <button class="big-button" onclick="reveal('photo')">
-        REVEAL THE MYSTERY
-      </button>
+   <div id="mystery-list"></div>
     </div>
 
     <p class="small-note">
@@ -429,28 +409,13 @@ footer {
       and things worth remembering.
     </p>
 
-    <div class="placeholder">
-      <h3>📸 THE PHOTO ALBUM</h3>
-      <p>Old pictures, new pictures, and everything in between.</p>
-      <p class="small-note">Our family photo collection will go here.</p>
-    </div>
+    <h3>📸 THE PHOTO ALBUM & MEMORIES</h3>
+<div id="memory-list"></div>
 
-    <div class="placeholder">
-      <h3>📜 THE FAMILY FILES</h3>
-      <p>
-        Stories, family history, memorable events,
-        and interesting facts about the people around here.
-      </p>
-      <p class="small-note">Family stories will go here.</p>
-    </div>
+<hr>
 
-    <div class="placeholder">
-      <h3>🗓️ REMEMBER WHEN?</h3>
-      <p>
-        Special occasions, old vacations,
-        holidays, and moments we don't want to forget.
-      </p>
-    </div>
+<h3>📜 THE FAMILY FILES</h3>
+<div id="family-list"></div>
   </div>
 </section>
 
@@ -479,17 +444,23 @@ footer {
       </button>
     </div>
 
-    <div class="placeholder">
-      <h3>WELCOME TO THE TARHEEL STATE!</h3>
-      <p>
-        We'll eventually explore mountain towns,
-        rivers, waterfalls, counties, landmarks,
-        state parks, and places across North Carolina.
-      </p>
-    </div>
+    <div id="nc-extra"></div>
   </div>
 </section>
 
+<!-- LOCAL YOKEL -->
+
+<section id="local" class="page hidden">
+  <div class="panel">
+    <h2>Local Yokel</h2>
+    <p>
+      Things to see, do, and discover around
+      Piney Creek and the surrounding area!
+    </p>
+    <div id="local-list"></div>
+  </div>
+</section>
+  
 <!-- SURPRISE ME -->
 
 <section id="surprise" class="page hidden">
