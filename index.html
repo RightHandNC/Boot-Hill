@@ -273,8 +273,8 @@ footer {
   <button class="nav-button" onclick="showPage('home')">HOME</button>
   <button class="nav-button" onclick="showPage('trivia')">TRIVIA</button>
   <button class="nav-button" onclick="showPage('guess')">GUESS WHO (OR WHAT)</button>
-  <button class="nav-button" onclick="showPage('memories')">MEMORY LANE & FAMILY FILES</button>
-  <button class="nav-button" onclick="showPage('nc')">NC GEOGRAPHY</button>
+  <button class="nav-button" onclick="showPage('memories')">MEMORY LANE</button>
+  <button class="nav-button" onclick="showPage('nc')">NC FACTS</button>
   <button class="nav-button" onclick="showPage('local')">LOCAL YOKEL</button>
   <button class="nav-button" onclick="showPage('surprise')">SURPRISE ME!</button>
 </nav>
@@ -292,7 +292,7 @@ footer {
       little corner of the Appalachian Mountains.
     </p>
     <p>
-      Test your knowledge, revisit a memory, explore NC,
+      Test your knowledge, revisit memories, explore NC,
       or browse around and see what's going on today.
     </p>
     <p class="small-note">*Approval may vary by family member.</p>
@@ -319,7 +319,7 @@ footer {
       </button>
 
       <button class="menu-card" onclick="showPage('nc')">
-        🗺️<br>NC GEOGRAPHY
+        🗺️<br>NC FACTS
         <br><small>Explore & Learn About The Tarheel State</small>
       </button>
 
@@ -350,7 +350,7 @@ footer {
   <div class="panel">
     <h2>The Trivia Department</h2>
     <p>
-      A little family knowledge, a little general knowledge,
+      Family knowledge, general knowledge,
       and a whole lot of things you may or may not know.
     </p>
 
@@ -378,7 +378,7 @@ footer {
     <h2>Guess Who (or What)?</h2>
     <p>
       A collection of family sayings, questionable quotes,
-      phunky photographs, and things that may or may not look familiar.
+      and things that may or may not look familiar.
     </p>
 
     <div class="question">
@@ -423,7 +423,7 @@ footer {
 
 <section id="nc" class="page hidden">
   <div class="panel">
-    <h2>North Carolina Geography</h2>
+    <h2>North Carolina Facts</h2>
     <p>
       From the mountains to the coast, let's see
       how much you know about NC!
@@ -455,7 +455,7 @@ footer {
     <h2>Local Yokel</h2>
     <p>
       Things to see, do, and discover around
-      Piney Creek and the surrounding area!
+      Piney Creek and the surrounding area.
     </p>
     <div id="local-list"></div>
   </div>
@@ -466,7 +466,7 @@ footer {
 <section id="surprise" class="page hidden">
   <div class="panel welcome">
     <div class="stamp">YOU NEVER KNOW!</div>
-    <h2>Well, this is unexpected...</h2>
+    <h2>...</h2>
     <p>
       Want a random tidbit from somewhere in the BHF database?
       Let's see what turns up.
@@ -503,8 +503,7 @@ footer {
 const emptyContent = {
   announcements: [],
   trivia: [],
-  quotes: [],
-  mystery: [],
+  guess: [],
   memories: [],
   family: [],
   nc: [],
