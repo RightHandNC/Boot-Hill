@@ -104,186 +104,398 @@ hr{border:0;border-top:2px dotted var(--gold);margin:20px 0}
 
 <div class="panel">
 <h2>💾 Backup & Publishing</h2>
-<p>Download your content file to keep a backup and publish it to the website.</p>
-<button id="exportButton">DOWNLOAD CONTENT BACKUP</button>
+<p>
+  Download your content.json publish file.
+  Upload it to your GitHub repository to update
+  Boot Hill Fridge.
+</p>
+<button id="exportButton">DOWNLOAD PUBLISH FILE</button>
 <hr>
 <label for="importFile">RESTORE A PREVIOUS BACKUP</label>
 <input type="file" id="importFile" accept=".json,application/json">
 <button class="blue" id="importButton">IMPORT BACKUP</button>
-<p class="muted">Your content is stored locally in this browser. Keep downloaded backups somewhere safe.</p>
+<p class="muted">Your working content is stored in this browser.
+  Download and save backups regularly.
+  Upload your published content.json to GitHub.</p>
 </div>
 </main>
 <footer>★ BHF CONTROL ROOM ★<br>Management is watching. Probably.</footer>
 
 <script>
-const KEY="bhf-control-room-v1";
-const defaults={announcements:[],trivia:[],quotes:[],mystery:[],memories:[],family:[],nc:[],local:[],surprises:[]};
-let data=loadData();
-let selectedPhoto="";
-const $=id=>document.getElementById(id);
+const KEY = "bhf-control-room-v1";
 
-function loadData(){
-try{
-const saved=localStorage.getItem(KEY);
-return saved?{...structuredClone(defaults),...JSON.parse(saved)}:structuredClone(defaults);
-}catch(e){return structuredClone(defaults)}
-}
-function saveData(){
-try{
-localStorage.setItem(KEY,JSON.stringify(data));
-updateTotal();
-return true;
-}catch(e){
-alert("Storage is full. Try using smaller photographs.");
-return false;
-}
-}
-function section(){return $("section").value}
-function status(message){$("status").textContent=message}
-function updateTotal(){
-$("total").textContent=Object.values(data).reduce((s,a)=>s+a.length,0);
-}
-function showItems(){
-const container=$("entries");
-container.innerHTML="";
-const items=data[section()];
-if(!items.length){
-container.textContent="Nothing here yet. Time to stock the fridge!";
-return;
-}
-items.forEach(item=>{
-const div=document.createElement("div");
-div.className="item";
-const heading=document.createElement("h3");
-heading.textContent=item.title||item.question||"Untitled entry";
-div.appendChild(heading);
-if(item.photo){
-const img=document.createElement("img");
-img.src=item.photo;img.alt=item.title||"BHF photograph";
-div.appendChild(img);
-}
-[item.category,item.question,item.answer,item.date].filter(Boolean).forEach(value=>{
-const p=document.createElement("p");
-p.textContent=value;div.appendChild(p);
-});
-const actions=document.createElement("div");
-actions.className="actions";
-const edit=document.createElement("button");
-edit.textContent="EDIT";edit.onclick=()=>editItem(item.id);
-const del=document.createElement("button");
-del.textContent="DELETE";del.className="danger";
-del.onclick=()=>deleteItem(item.id);
-actions.append(edit,del);div.appendChild(actions);
-container.appendChild(div);
-});
-}
-function clearForm(){
-$("editor").reset();
-$("editId").value="";
-$("form-title").textContent="Add New Content";
-$("saveButton").textContent="SAVE CONTENT";
-$("preview").classList.add("hidden");
-selectedPhoto="";
-}
-function editItem(id){
-const item=data[section()].find(x=>x.id===id);
-if(!item)return;
-$("editId").value=id;
-$("title").value=item.title||"";
-$("category").value=item.category||"";
-$("question").value=item.question||"";
-$("answer").value=item.answer||"";
-$("date").value=item.date||"";
-selectedPhoto=item.photo||"";
-$("form-title").textContent="Edit Content";
-$("saveButton").textContent="UPDATE CONTENT";
-$("preview").innerHTML="";
-if(selectedPhoto){
-const img=document.createElement("img");
-img.src=selectedPhoto;img.alt="Current photograph";
-$("preview").appendChild(img);
-$("preview").classList.remove("hidden");
-}
-$("editor").scrollIntoView({behavior:"smooth"});
-}
-$("photo").addEventListener("change",event=>{
-const file=event.target.files[0];
-if(!file)return;
-if(file.size>1024*1024){
-alert("Please choose a photo smaller than 1 MB.");
-event.target.value="";return;
-}
-const reader=new FileReader();
-reader.onload=()=>{
-selectedPhoto=reader.result;
-$("preview").innerHTML="";
-const img=document.createElement("img");
-img.src=selectedPhoto;img.alt="Selected photograph";
-$("preview").appendChild(img);
-$("preview").classList.remove("hidden");
+const defaults = {
+  announcements: [],
+  trivia: [],
+  quotes: [],
+  mystery: [],
+  memories: [],
+  family: [],
+  nc: [],
+  local: [],
+  surprises: []
 };
-reader.readAsDataURL(file);
+
+let data = loadData();
+let selectedPhoto = "";
+
+const $ = id => document.getElementById(id);
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(KEY);
+
+    if (!saved) return structuredClone(defaults);
+
+    const parsed = JSON.parse(saved);
+    const result = structuredClone(defaults);
+
+    Object.keys(defaults).forEach(key => {
+      if (Array.isArray(parsed[key])) {
+        result[key] = parsed[key];
+      }
+    });
+
+    return result;
+
+  } catch (error) {
+    alert("Unable to read saved content.");
+    return structuredClone(defaults);
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    updateTotal();
+    return true;
+
+  } catch (error) {
+    alert(
+      "Your browser storage is full. " +
+      "Download a backup and consider using smaller photographs."
+    );
+    return false;
+  }
+}
+
+function section() {
+  return $("section").value;
+}
+
+function status(message) {
+  $("status").textContent = message;
+}
+
+function updateTotal() {
+  $("total").textContent = Object.values(data)
+    .reduce((total, items) => total + items.length, 0);
+}
+
+function showItems() {
+  const container = $("entries");
+  container.replaceChildren();
+
+  const items = data[section()];
+
+  if (!items.length) {
+    container.textContent =
+      "Nothing here yet. Time to stock the fridge!";
+    return;
+  }
+
+  items.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      item.title || item.question || "Untitled entry";
+
+    div.appendChild(heading);
+
+    if (item.photo) {
+      const img = document.createElement("img");
+      img.src = item.photo;
+      img.alt = item.title || "BHF photograph";
+      div.appendChild(img);
+    }
+
+    [
+      item.category,
+      item.question,
+      item.answer,
+      item.date
+    ].filter(Boolean).forEach(value => {
+      const p = document.createElement("p");
+      p.textContent = value;
+      div.appendChild(p);
+    });
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.textContent = "EDIT";
+    edit.onclick = () => editItem(item.id);
+
+    const del = document.createElement("button");
+    del.textContent = "DELETE";
+    del.className = "danger";
+    del.onclick = () => deleteItem(item.id);
+
+    actions.append(edit, del);
+    div.appendChild(actions);
+
+    container.appendChild(div);
+  });
+}
+
+function clearForm() {
+  $("editor").reset();
+  $("editId").value = "";
+
+  $("form-title").textContent = "Add New Content";
+  $("saveButton").textContent = "SAVE CONTENT";
+
+  $("preview").replaceChildren();
+  $("preview").classList.add("hidden");
+
+  selectedPhoto = "";
+}
+
+function editItem(id) {
+  const item = data[section()].find(x => x.id === id);
+  if (!item) return;
+
+  $("editId").value = id;
+  $("title").value = item.title || "";
+  $("category").value = item.category || "";
+  $("question").value = item.question || "";
+  $("answer").value = item.answer || "";
+  $("date").value = item.date || "";
+
+  selectedPhoto = item.photo || "";
+
+  $("form-title").textContent = "Edit Content";
+  $("saveButton").textContent = "UPDATE CONTENT";
+
+  $("preview").replaceChildren();
+
+  if (selectedPhoto) {
+    const img = document.createElement("img");
+    img.src = selectedPhoto;
+    img.alt = "Current photograph";
+
+    $("preview").appendChild(img);
+    $("preview").classList.remove("hidden");
+  }
+
+  $("editor").scrollIntoView({behavior:"smooth"});
+}
+
+$("photo").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (file.size > 1024 * 1024) {
+    alert("Please choose a photo smaller than 1 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please choose a valid image.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    selectedPhoto = reader.result;
+
+    $("preview").replaceChildren();
+
+    const img = document.createElement("img");
+    img.src = selectedPhoto;
+    img.alt = "Selected photograph";
+
+    $("preview").appendChild(img);
+    $("preview").classList.remove("hidden");
+  };
+
+  reader.readAsDataURL(file);
 });
-$("editor").addEventListener("submit",event=>{
-event.preventDefault();
-const key=section();
-const id=$("editId").value;
-const existing=data[key].find(x=>x.id===id);
-const item={
-id:id||crypto.randomUUID(),
-title:$("title").value.trim(),
-category:$("category").value.trim(),
-question:$("question").value.trim(),
-answer:$("answer").value.trim(),
-date:$("date").value,
-photo:selectedPhoto||(existing&&existing.photo)||""
-};
-if(!item.title&&!item.question&&!item.answer){
-alert("Please enter some content first.");return;
-}
-if(id)data[key]=data[key].map(x=>x.id===id?item:x);
-else data[key].push(item);
-if(!saveData())return;
-clearForm();showItems();status("Content saved successfully!");
+
+$("editor").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const key = section();
+  const id = $("editId").value;
+
+  const existing = data[key].find(x => x.id === id);
+
+  const item = {
+    id: id || (
+      crypto.randomUUID
+        ? crypto.randomUUID()
+        : Date.now().toString()
+    ),
+
+    title: $("title").value.trim(),
+    category: $("category").value.trim(),
+    question: $("question").value.trim(),
+    answer: $("answer").value.trim(),
+    date: $("date").value,
+
+    photo:
+      selectedPhoto ||
+      (existing && existing.photo) ||
+      ""
+  };
+
+  if (!item.title && !item.question && !item.answer) {
+    alert("Please enter some content first.");
+    return;
+  }
+
+  const previous = data;
+
+  data = {
+    ...data,
+    [key]: id
+      ? data[key].map(x => x.id === id ? item : x)
+      : [...data[key], item]
+  };
+
+  if (!saveData()) {
+    data = previous;
+    return;
+  }
+
+  clearForm();
+  showItems();
+  status("Content saved successfully!");
 });
-function deleteItem(id){
-if(!confirm("Are you sure you want to remove this item?"))return;
-data[section()]=data[section()].filter(x=>x.id!==id);
-if(!saveData())return;
-showItems();status("Item removed.");
+
+function deleteItem(id) {
+  if (!confirm("Are you sure you want to remove this item?")) {
+    return;
+  }
+
+  const key = section();
+  const previous = data;
+
+  data = {
+    ...data,
+    [key]: data[key].filter(x => x.id !== id)
+  };
+
+  if (!saveData()) {
+    data = previous;
+    return;
+  }
+
+  showItems();
+  status("Item removed.");
 }
-function exportData(){
-const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const link=document.createElement("a");
-link.href=url;link.download="content.json";link.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-status("Content backup downloaded.");
+
+function exportData() {
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "content.json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  status(
+    "Publish file downloaded! Upload content.json to GitHub."
+  );
 }
-function importData(){
-const file=$("importFile").files[0];
-if(!file){alert("Choose a backup file first.");return;}
-if(!confirm("Importing replaces all current content. Continue?"))return;
-const reader=new FileReader();
-reader.onload=()=>{
-try{
-const imported=JSON.parse(reader.result);
-for(const key of Object.keys(defaults)){
-if(imported[key]!==undefined&&!Array.isArray(imported[key]))throw new Error();
+
+function importData() {
+  const file = $("importFile").files[0];
+
+  if (!file) {
+    alert("Choose a backup file first.");
+    return;
+  }
+
+  if (!confirm(
+    "Importing replaces all current content. Continue?"
+  )) {
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+
+      if (
+        !imported ||
+        typeof imported !== "object" ||
+        Array.isArray(imported)
+      ) {
+        throw new Error("Invalid backup");
+      }
+
+      const updated = structuredClone(defaults);
+
+      Object.keys(defaults).forEach(key => {
+        if (imported[key] !== undefined) {
+          if (!Array.isArray(imported[key])) {
+            throw new Error("Invalid category");
+          }
+
+          updated[key] = imported[key];
+        }
+      });
+
+      const previous = data;
+      data = updated;
+
+      if (!saveData()) {
+        data = previous;
+        return;
+      }
+
+      clearForm();
+      showItems();
+
+      status("Backup imported successfully!");
+
+    } catch (error) {
+      alert(
+        "That file doesn't appear to be a valid BHF backup."
+      );
+    }
+  };
+
+  reader.readAsText(file);
 }
-const updated={...structuredClone(defaults),...imported};
-const previous=data;
-data=updated;
-if(!saveData()){data=previous;return;}
-clearForm();showItems();status("Backup imported successfully!");
-}catch(e){alert("That file doesn't appear to be a valid BHF backup.");}
-};
-reader.readAsText(file);
-}
-$("section").addEventListener("change",()=>{clearForm();showItems()});
-$("clearButton").addEventListener("click",clearForm);
-$("exportButton").addEventListener("click",exportData);
-$("importButton").addEventListener("click",importData);
+
+$("section").addEventListener("change", () => {
+  clearForm();
+  showItems();
+});
+
+$("clearButton").addEventListener("click", clearForm);
+$("exportButton").addEventListener("click", exportData);
+$("importButton").addEventListener("click", importData);
+
 updateTotal();
 showItems();
 </script>
