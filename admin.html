@@ -504,94 +504,119 @@ function updateTotal() {
 
 // DISPLAY ENTRIES
 
+
 function showItems() {
 
   const container = $("entries");
-
   container.replaceChildren();
 
-  const items = data[section()];
+  let totalDisplayed = 0;
 
-  if (!items.length) {
+  Object.keys(defaults).forEach(key => {
+
+    const items = data[key];
+
+    if (!items.length) return;
+
+    totalDisplayed += items.length;
+
+    // Department heading
+    const department = document.createElement("h3");
+
+    department.style.color = "#123456";
+    department.style.marginTop = "25px";
+
+    const selectOption = [...$("section").options]
+      .find(option => option.value === key);
+
+    department.textContent = selectOption
+      ? selectOption.textContent
+      : key;
+
+    container.appendChild(department);
+
+    items.forEach(item => {
+
+      const div = document.createElement("div");
+      div.className = "item";
+
+      const heading = document.createElement("h3");
+
+      heading.textContent =
+        item.title || item.question || "Untitled entry";
+
+      div.appendChild(heading);
+
+      if (item.photo) {
+
+        const img = document.createElement("img");
+
+        img.src = item.photo;
+        img.alt = item.title || "BHF photograph";
+
+        div.appendChild(img);
+      }
+
+      [
+        item.category,
+        item.question,
+        item.answer,
+        item.date
+      ].filter(Boolean).forEach(value => {
+
+        const p = document.createElement("p");
+        p.textContent = value;
+
+        div.appendChild(p);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const edit = document.createElement("button");
+
+      edit.type = "button";
+      edit.textContent = "EDIT";
+
+      edit.onclick = () => {
+
+        $("section").value = key;
+        editItem(item.id);
+
+      };
+
+      const del = document.createElement("button");
+
+      del.type = "button";
+      del.textContent = "DELETE";
+      del.className = "danger";
+
+      del.onclick = () => {
+
+        $("section").value = key;
+        deleteItem(item.id);
+
+      };
+
+      actions.append(edit, del);
+
+      div.appendChild(actions);
+
+      container.appendChild(div);
+
+    });
+
+  });
+
+  if (totalDisplayed === 0) {
 
     container.textContent =
       "Nothing here yet. Time to stock the fridge!";
 
-    return;
   }
 
-  items.forEach(item => {
-
-    const div = document.createElement("div");
-
-    div.className = "item";
-
-    const heading = document.createElement("h3");
-
-    heading.textContent =
-      item.title || item.question || "Untitled entry";
-
-    div.appendChild(heading);
-
-
-    if (item.photo) {
-
-      const img = document.createElement("img");
-
-      img.src = item.photo;
-      img.alt = item.title || "BHF photograph";
-
-      div.appendChild(img);
-    }
-
-
-    [
-      item.category,
-      item.question,
-      item.answer,
-      item.date
-    ].filter(Boolean).forEach(value => {
-
-      const p = document.createElement("p");
-
-      p.textContent = value;
-
-      div.appendChild(p);
-
-    });
-
-
-    const actions = document.createElement("div");
-
-    actions.className = "actions";
-
-
-    const edit = document.createElement("button");
-
-    edit.type = "button";
-    edit.textContent = "EDIT";
-
-    edit.onclick = () => editItem(item.id);
-
-
-    const del = document.createElement("button");
-
-    del.type = "button";
-    del.textContent = "DELETE";
-    del.className = "danger";
-
-    del.onclick = () => deleteItem(item.id);
-
-
-    actions.append(edit, del);
-
-    div.appendChild(actions);
-
-    container.appendChild(div);
-
-  });
-
 }
+
 
 
 // CLEAR FORM ONLY
