@@ -31,7 +31,14 @@ button{padding:12px 16px;border:3px outset #718b72;border-radius:5px;background:
 button:hover{background:var(--pastelblue)}
 .danger{background:var(--pastelblue)}
 .blue{background:var(--blue)}
-.item{var(--bluegrey);;border:2px solid var(--aliceblue);border-radius:5px;padding:13px;margin:12px 0;overflow-wrap:anywhere}
+.item {
+  background: #f3ebd8;
+  border: 2px solid var(--aliceblue);
+  border-radius: 5px;
+  padding: 13px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
 .item img{max-width:100%;max-height:150px;object-fit:cover}
 .muted{font-size:12px;color:#76664f}
 .status{background:#e8eedf;border:2px dashed var(--deepseablue);padding:12px;margin:12px 0}
@@ -142,32 +149,26 @@ let selectedPhoto = "";
 const $ = id => document.getElementById(id);
 
 function loadData() {
-  const result = JSON.parse(JSON.stringify(defaults));
-
   try {
     const saved = localStorage.getItem(KEY);
 
-    if (!saved) return result;
+    if (!saved) {
+      return normalizeData({});
+    }
 
     const parsed = JSON.parse(saved);
 
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      console.warn("BHF saved data has an invalid format.");
-      return result;
+      console.warn("Invalid BHF saved data.");
+      return normalizeData({});
     }
 
-    Object.keys(defaults).forEach(key => {
-      if (Array.isArray(parsed[key])) {
-        result[key] = parsed[key];
-      }
-    });
+    return normalizeData(parsed);
 
   } catch (error) {
     console.error("BHF storage loading error:", error);
-    status("Storage could not be read. Check browser permissions.");
+    return normalizeData({});
   }
-
-  return result;
 }
 
 function saveData() {
@@ -337,20 +338,19 @@ $("photo").addEventListener("change", event => {
   reader.readAsDataURL(file);
 });
 
+
 $("editor").addEventListener("submit", event => {
   event.preventDefault();
 
   const key = section();
-  const id = $("editId").value;
+  const id = $("editId").value.trim();
 
-  const existing = data[key].find(x => x.id === id);
+  const existingIndex = id
+    ? data[key].findIndex(item => String(item.id) === id)
+    : -1;
 
   const item = {
-    id: id || (
-      crypto.randomUUID
-        ? crypto.randomUUID()
-        : Date.now().toString()
-    ),
+    id: existingIndex >= 0 ? id : createId(),
 
     title: $("title").value.trim(),
     category: $("category").value.trim(),
@@ -358,9 +358,8 @@ $("editor").addEventListener("submit", event => {
     answer: $("answer").value.trim(),
     date: $("date").value,
 
-    photo:
-      selectedPhoto ||
-      (existing && existing.photo) ||
+    photo: selectedPhoto ||
+      (existingIndex >= 0 ? data[key][existingIndex].photo : "") ||
       ""
   };
 
@@ -370,12 +369,17 @@ $("editor").addEventListener("submit", event => {
   }
 
   const previous = data;
+  const updatedItems = [...data[key]];
+
+  if (existingIndex >= 0) {
+    updatedItems[existingIndex] = item;
+  } else {
+    updatedItems.push(item);
+  }
 
   data = {
     ...data,
-    [key]: id
-      ? data[key].map(x => x.id === id ? item : x)
-      : [...data[key], item]
+    [key]: updatedItems
   };
 
   if (!saveData()) {
@@ -385,8 +389,10 @@ $("editor").addEventListener("submit", event => {
 
   clearForm();
   showItems();
+
   status("Content saved successfully!");
 });
+
 
 function deleteItem(id) {
   if (!confirm("Are you sure you want to remove this item?")) {
@@ -461,18 +467,9 @@ function importData() {
         throw new Error("Invalid backup");
       }
 
-      const updated = structuredClone(defaults);
+      const updated = normalizeData(imported);
 
-      Object.keys(defaults).forEach(key => {
-        if (imported[key] !== undefined) {
-          if (!Array.isArray(imported[key])) {
-            throw new Error("Invalid category");
-          }
-
-          updated[key] = imported[key];
-        }
-      });
-
+      
       const previous = data;
       data = updated;
 
