@@ -527,144 +527,206 @@ footer {
   <div>Y'all come back now!</div>
 </footer>
 
+
 <script>
-const questions = {
-  trivia: [
-    {
-      category: "GENERAL TRIVIA",
-      q: "What is the largest ocean on Earth?",
-      a: "The Pacific Ocean!"
-    },
-    {
-      category: "GENERAL TRIVIA",
-      q: "How many sides does a hexagon have?",
-      a: "Six sides."
-    },
-    {
-      category: "GENERAL TRIVIA",
-      q: "What is the only mammal capable of true flight?",
-      a: "The bat."
-    },
-    {
-      category: "GENERAL TRIVIA",
-      q: "Which planet is famous for its rings?",
-      a: "Saturn."
-    },
-    {
-      category: "GENERAL TRIVIA",
-      q: "How many hearts does an octopus have?",
-      a: "Three hearts!"
-    },
-    {
-      category: "GENERAL TRIVIA",
-      q: "What is the fastest land animal?",
-      a: "The cheetah."
-    },
-    {
-      category: "FAMILY TRIVIA",
-      q: "Who in the family is most likely to tell a story that takes an hour?",
-      a: "That's for the family to decide!"
-    },
-    {
-      category: "FAMILY TRIVIA",
-      q: "What is one family tradition everyone remembers?",
-      a: "Think about the traditions that make your family special."
-    },
-    {
-      category: "FAMILY TRIVIA",
-      q: "Which family member is most likely to be found in the kitchen?",
-      a: "There's probably a strong debate about this one."
-    },
-    {
-      category: "FAMILY TRIVIA",
-      q: "What is a favorite place the family has visited together?",
-      a: "Share the memory with everyone!"
-    }
-  ],
-
-  nc: [
-    {
-      q: "What is the highest mountain east of the Mississippi River?",
-      a: "Mount Mitchell, located in western North Carolina!"
-    },
-    {
-      q: "What ocean borders North Carolina?",
-      a: "The Atlantic Ocean."
-    },
-    {
-      q: "What are the three major geographic regions of North Carolina?",
-      a: "The Mountains, the Piedmont, and the Coastal Plain."
-    },
-    {
-      q: "What is the capital of North Carolina?",
-      a: "Raleigh."
-    },
-    {
-      q: "What famous chain of barrier islands lies off the North Carolina coast?",
-      a: "The Outer Banks."
-    }
-  ]
+const emptyContent = {
+  announcements: [],
+  trivia: [],
+  quotes: [],
+  mystery: [],
+  memories: [],
+  family: [],
+  nc: [],
+  local: [],
+  surprises: []
 };
 
-const current = {
-  trivia: 0,
-  nc: 0
-};
+let content = {...emptyContent};
+let current = {trivia: 0, nc: 0};
+let activeQuestions = {trivia: [], nc: []};
+
+const el = id => document.getElementById(id);
 
 function showPage(id) {
   document.querySelectorAll(".page").forEach(page => {
     page.classList.add("hidden");
   });
 
-  document.getElementById(id).classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const page = el(id);
+  if (page) page.classList.remove("hidden");
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function makeText(tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text || "";
+  if (className) node.className = className;
+  return node;
+}
+
+function makeCard(item) {
+  const card = document.createElement("div");
+  card.className = "question";
+
+  card.appendChild(makeText(
+    "h3",
+    item.title || item.category || "BHF Entry"
+  ));
+
+  if (item.photo) {
+    const img = document.createElement("img");
+    img.src = item.photo;
+    img.alt = item.title || "BHF photograph";
+    img.style.maxWidth = "100%";
+    img.style.maxHeight = "350px";
+    img.style.objectFit = "contain";
+    card.appendChild(img);
+  }
+
+  if (item.category) {
+    card.appendChild(makeText("p", item.category, "small-note"));
+  }
+
+  if (item.question) {
+    card.appendChild(makeText("p", item.question, "question-text"));
+  }
+
+  if (item.answer) {
+    const answer = makeText("div", item.answer, "answer");
+
+    const button = makeText(
+      "button",
+      "REVEAL ANSWER",
+      "big-button"
+    );
+
+    button.type = "button";
+
+    button.addEventListener("click", () => {
+      answer.classList.toggle("visible");
+    });
+
+    card.appendChild(button);
+    card.appendChild(answer);
+  }
+
+  if (item.date) {
+    card.appendChild(makeText(
+      "p",
+      "Date: " + item.date,
+      "small-note"
+    ));
+  }
+
+  return card;
+}
+
+function renderList(key, targetId, message) {
+  const container = el(targetId);
+  if (!container) return;
+
+  container.replaceChildren();
+
+  const items = content[key] || [];
+
+  if (!items.length) {
+    container.appendChild(makeText("div", message, "placeholder"));
+    return;
+  }
+
+  items.forEach(item => {
+    container.appendChild(makeCard(item));
+  });
 }
 
 function displayQuestion(type) {
-  const item = questions[type][current[type]];
+  const list = activeQuestions[type];
 
-  if (type === "trivia") {
-    document.getElementById("trivia-category").textContent =
-      item.category;
+  if (!list.length) {
+    el(type + "-text").textContent =
+      "No questions have been added yet. Check back soon!";
+
+    el(type + "-answer").textContent = "";
+    el(type + "-answer").classList.remove("visible");
+
+    const category = el(type + "-category");
+    if (category) category.textContent = "WAITING FOR CONTENT";
+
+    return;
   }
 
-  document.getElementById(type + "-text").textContent = item.q;
-  document.getElementById(type + "-answer").textContent = item.a;
-  document.getElementById(type + "-answer").classList.remove("visible");
+  current[type] %= list.length;
+
+  const item = list[current[type]];
+
+  const category = el(type + "-category");
+
+  if (category) {
+    category.textContent =
+      item.category || "BHF TRIVIA";
+  }
+
+  el(type + "-text").textContent =
+    item.question || item.title || "";
+
+  el(type + "-answer").textContent =
+    item.answer || "";
+
+  el(type + "-answer").classList.remove("visible");
 }
 
 function reveal(type) {
-  document.getElementById(type + "-answer").classList.add("visible");
+  const answer = el(type + "-answer");
+  if (answer) answer.classList.add("visible");
 }
 
 function nextQuestion(type) {
+  if (!activeQuestions[type].length) return;
+
   current[type] =
-    (current[type] + 1) % questions[type].length;
+    (current[type] + 1) % activeQuestions[type].length;
 
   displayQuestion(type);
 }
 
 function randomQuestion() {
-  const types = ["trivia", "nc"];
-  const type = types[Math.floor(Math.random() * types.length)];
+  const pool = [
+    ...content.trivia,
+    ...content.nc,
+    ...content.quotes,
+    ...content.mystery,
+    ...content.memories,
+    ...content.family,
+    ...content.local,
+    ...content.surprises
+  ];
 
-  const index = Math.floor(Math.random() * questions[type].length);
-  const item = questions[type][index];
+  if (!pool.length) {
+    el("surprise-category").textContent = "THE FRIDGE IS EMPTY";
+    el("surprise-text").textContent =
+      "No surprises have been added yet!";
+    el("surprise-answer").textContent = "";
+    el("surprise-answer").classList.remove("visible");
+    showPage("surprise");
+    return;
+  }
 
-  document.getElementById("surprise-category").textContent =
-    type === "nc" ? "NORTH CAROLINA SURPRISE" : item.category;
+  const item = pool[Math.floor(Math.random() * pool.length)];
 
-  document.getElementById("surprise-text").textContent = item.q;
-  document.getElementById("surprise-answer").textContent = item.a;
-  document.getElementById("surprise-answer").classList.remove("visible");
+  el("surprise-category").textContent =
+    item.category || "BHF SURPRISE";
+
+  el("surprise-text").textContent =
+    item.question || item.title || "A Boot Hill mystery!";
+
+  el("surprise-answer").textContent =
+    item.answer || "No additional information available.";
+
+  el("surprise-answer").classList.remove("visible");
 
   showPage("surprise");
 }
-
-displayQuestion("trivia");
-displayQuestion("nc");
-</script>
-/* BOOT HILL FRIDGE - CONNECTED CONTENT */
 
 async function connectBHF() {
   try {
@@ -672,10 +734,72 @@ async function connectBHF() {
       cache: "no-store"
     });
 
-    if (!response.ok) throw new Error("Content file unavailable");
+    if (!response.ok) {
+      throw new Error("Unable to load content.json");
+    }
 
-    const content = await response.json();
+    const loaded = await response.json();
 
+    Object.keys(emptyContent).forEach(key => {
+      if (Array.isArray(loaded[key])) {
+        content[key] = loaded[key];
+      }
+    });
 
+  } catch (error) {
+    console.error("BHF content loading error:", error);
+  }
+
+  activeQuestions.trivia = content.trivia;
+  activeQuestions.nc = content.nc;
+
+  renderList(
+    "announcements",
+    "announcement-list",
+    "No announcements yet. Stay tuned!"
+  );
+
+  renderList(
+    "quotes",
+    "quote-list",
+    "No family quotes have been added yet."
+  );
+
+  renderList(
+    "mystery",
+    "mystery-list",
+    "No mystery photographs have been added yet."
+  );
+
+  renderList(
+    "memories",
+    "memory-list",
+    "No memories have been added yet."
+  );
+
+  renderList(
+    "family",
+    "family-list",
+    "No family files have been added yet."
+  );
+
+  renderList(
+    "nc",
+    "nc-extra",
+    "No North Carolina questions have been added yet."
+  );
+
+  renderList(
+    "local",
+    "local-list",
+    "No local discoveries have been added yet."
+  );
+
+  displayQuestion("trivia");
+  displayQuestion("nc");
+}
+
+connectBHF();
+</script>
 </body>
 </html>
