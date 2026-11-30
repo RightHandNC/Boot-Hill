@@ -215,8 +215,7 @@ hr {
     <option value="quotes">Guess Who</option>
     <option value="mystery">Mystery Photos</option>
     <option value="memories">Memory Lane</option>
-    <option value="family">Family Files</option>
-    <option value="nc">NC Geography</option>
+    <option value="nc">NC Facts</option>
     <option value="local">Local Yokel</option>
     <option value="surprises">Surprise Me</option>
   </select>
@@ -229,9 +228,6 @@ hr {
   <form id="editor">
 
     <input type="hidden" id="editId">
-
-    <label for="category">CATEGORY / LABEL</label>
-    <input id="category" placeholder="Example: Family Trivia">
 
     <label for="title">TITLE / NAME</label>
     <input id="title" placeholder="Give this entry a name">
@@ -330,7 +326,6 @@ const defaults = {
   quotes: [],
   mystery: [],
   memories: [],
-  family: [],
   nc: [],
   local: [],
   surprises: []
@@ -558,7 +553,6 @@ function showItems() {
       }
 
       [
-        item.category,
         item.question,
         item.answer,
         item.date
@@ -653,8 +647,6 @@ function editItem(id) {
   $("editId").value = id;
 
   $("title").value = item.title || "";
-
-  $("category").value = item.category || "";
 
   $("question").value = item.question || "";
 
@@ -786,8 +778,6 @@ $("editor").addEventListener("submit", event => {
       : createId(),
 
     title: $("title").value.trim(),
-
-    category: $("category").value.trim(),
 
     question: $("question").value.trim(),
 
