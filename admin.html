@@ -345,8 +345,14 @@ const $ = id => document.getElementById(id);
 // GENERATE UNIQUE ENTRY IDS
 
 function createId() {
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2,10);
+  if (window.crypto && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+
+  return "bhf-" +
+    Date.now().toString(36) + "-" +
+    Math.random().toString(36).slice(2) + "-" +
+    Math.random().toString(36).slice(2);
 }
 
 
@@ -371,22 +377,40 @@ function preserveScroll(callback) {
 function normalizeData(source) {
 
   const result = {};
+  const usedIds = new Set();
 
   Object.keys(defaults).forEach(key => {
 
     const items = source[key];
 
     result[key] = Array.isArray(items)
-      ? items.map(item => ({
-          ...item,
-          id: item.id || createId(),
-          title: item.title || "",
-          category: item.category || "",
-          question: item.question || "",
-          answer: item.answer || "",
-          date: item.date || "",
-          photo: item.photo || ""
-        }))
+      ? items.map(item => {
+
+          let id = String(item.id || "").trim();
+
+          // Never allow two entries to share an ID.
+          if (!id || usedIds.has(id)) {
+
+            do {
+              id = createId();
+            } while (usedIds.has(id));
+
+          }
+
+          usedIds.add(id);
+
+          return {
+            ...item,
+            id: id,
+            title: item.title || "",
+            category: item.category || "",
+            question: item.question || "",
+            answer: item.answer || "",
+            date: item.date || "",
+            photo: item.photo || ""
+          };
+
+        })
       : [];
 
   });
