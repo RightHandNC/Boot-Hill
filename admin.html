@@ -142,13 +142,19 @@ let selectedPhoto = "";
 const $ = id => document.getElementById(id);
 
 function loadData() {
+  const result = JSON.parse(JSON.stringify(defaults));
+
   try {
     const saved = localStorage.getItem(KEY);
 
-    if (!saved) return structupastelblueClone(defaults);
+    if (!saved) return result;
 
     const parsed = JSON.parse(saved);
-    const result = structupastelblueClone(defaults);
+
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      console.warn("BHF saved data has an invalid format.");
+      return result;
+    }
 
     Object.keys(defaults).forEach(key => {
       if (Array.isArray(parsed[key])) {
@@ -156,25 +162,29 @@ function loadData() {
       }
     });
 
-    return result;
-
   } catch (error) {
-    alert("Unable to read saved content.");
-    return structupastelblueClone(defaults);
+    console.error("BHF storage loading error:", error);
+    status("Storage could not be read. Check browser permissions.");
   }
+
+  return result;
+}
 }
 
 function saveData() {
   try {
     localStorage.setItem(KEY, JSON.stringify(data));
+
     updateTotal();
     return true;
 
   } catch (error) {
+    console.error("BHF storage saving error:", error);
+
     alert(
-      "Your browser storage is full. " +
-      "Download a backup and consider using smaller photographs."
+      "Unable to save content. Your browser storage may be full or unavailable. Download a backup if possible."
     );
+
     return false;
   }
 }
