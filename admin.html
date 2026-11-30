@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THE FREEZER</title>
+
 <style>
 :root {
   --deepseablue:#123456;
@@ -15,120 +16,312 @@
   --steelblue:#4682B4;
   --bluegrey:#98AFC7;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bluejay);color:var(--steelblue);font:15px Verdana,Arial,sans-serif}
-header{background:var(--deepseablue);color:var(--bluegrey);text-align:center;padding:25px 12px;border-bottom:7px ridge var(--aliceblue)}
-h1{font:bold clamp(30px,7vw,48px) Georgia,serif;margin:0}
-header p{color:#f4d995}
-main{width:min(950px,94%);margin:24px auto}
-.panel{background:var(--bluegrey);border:3px ridge var(--aliceblue);border-radius:5px;padding:20px;margin-bottom:20px}
-h2{font:bold 26px Georgia,serif;color:var(--deepseablue);margin-top:0}
-h3{color:var(--pastelblue)}
-label{display:block;font-weight:bold;margin:13px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:2px solid #b9ad91;border-radius:4px;background:var(--bluegrey);color:var(--steelblue);font:inherit}
-textarea{min-height:85px;resize:vertical}
-button{padding:12px 16px;border:3px outset #718b72;border-radius:5px;background:var(--deepseablue);color:var(--bluegrey);font:inherit;cursor:pointer;margin:4px}
-button:hover{background:var(--pastelblue)}
-.danger{background:var(--pastelblue)}
-.blue{background:var(--blue)}
-.item {
-  background: #f3ebd8;
-  border: 2px solid var(--aliceblue);
-  border-radius: 5px;
-  padding: 13px;
-  margin: 12px 0;
-  overflow-wrap: anywhere;
+
+* {
+  box-sizing:border-box;
 }
-.item img{max-width:100%;max-height:150px;object-fit:cover}
-.muted{font-size:12px;color:#76664f}
-.status{background:#e8eedf;border:2px dashed var(--deepseablue);padding:12px;margin:12px 0}
-.actions{display:flex;flex-wrap:wrap;gap:5px}
-.preview{background:#e5dac0;padding:12px;margin-top:10px;text-align:center}
-.hidden{display:none}
-footer{text-align:center;background:var(--deepseablue);color:var(--bluegrey);padding:20px}
-hr{border:0;border-top:2px dotted var(--aliceblue);margin:20px 0}
+
+html {
+  scroll-behavior:auto;
+}
+
+body {
+  margin:0;
+  background:var(--bluejay);
+  color:var(--steelblue);
+  font:15px Verdana,Arial,sans-serif;
+}
+
+header {
+  background:var(--deepseablue);
+  color:var(--bluegrey);
+  text-align:center;
+  padding:25px 12px;
+  border-bottom:7px ridge var(--aliceblue);
+}
+
+h1 {
+  font:bold clamp(30px,7vw,48px) Georgia,serif;
+  margin:0;
+}
+
+header p {
+  color:#f4d995;
+}
+
+main {
+  width:min(950px,94%);
+  margin:24px auto;
+}
+
+.panel {
+  background:var(--bluegrey);
+  border:3px ridge var(--aliceblue);
+  border-radius:5px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+h2 {
+  font:bold 26px Georgia,serif;
+  color:var(--deepseablue);
+  margin-top:0;
+}
+
+h3 {
+  color:var(--pastelblue);
+}
+
+label {
+  display:block;
+  font-weight:bold;
+  margin:13px 0 5px;
+}
+
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:2px solid #b9ad91;
+  border-radius:4px;
+  background:var(--bluegrey);
+  color:var(--steelblue);
+  font:inherit;
+}
+
+textarea {
+  min-height:85px;
+  resize:vertical;
+}
+
+button {
+  padding:12px 16px;
+  border:3px outset #718b72;
+  border-radius:5px;
+  background:var(--deepseablue);
+  color:var(--bluegrey);
+  font:inherit;
+  cursor:pointer;
+  margin:4px;
+}
+
+button:hover {
+  background:var(--pastelblue);
+}
+
+.danger {
+  background:var(--pastelblue);
+}
+
+.blue {
+  background:var(--blue);
+}
+
+.item {
+  background:#f3ebd8;
+  border:2px solid var(--aliceblue);
+  border-radius:5px;
+  padding:13px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+
+.item img {
+  max-width:100%;
+  max-height:150px;
+  object-fit:cover;
+}
+
+.muted {
+  font-size:12px;
+  color:#76664f;
+}
+
+.status {
+  background:#e8eedf;
+  border:2px dashed var(--deepseablue);
+  padding:12px;
+  margin:12px 0;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+
+.preview {
+  background:#e5dac0;
+  padding:12px;
+  margin-top:10px;
+  text-align:center;
+}
+
+.hidden {
+  display:none;
+}
+
+footer {
+  text-align:center;
+  background:var(--deepseablue);
+  color:var(--bluegrey);
+  padding:20px;
+}
+
+hr {
+  border:0;
+  border-top:2px dotted var(--aliceblue);
+  margin:20px 0;
+}
+
 </style>
 </head>
+
 <body>
+
 <header>
-<div>★ THE BOOT HILL FRIDGE'S ★</div>
-<h1>CONTROL CENTER</h1>
-<p>OFFICIAL BHF CONTENT REPOSITORY</p>
+  <div>★ THE BOOT HILL FRIDGE'S ★</div>
+  <h1>CONTROL CENTER</h1>
+  <p>OFFICIAL BHF CONTENT REPOSITORY</p>
 </header>
+
 <main>
-<div class="panel">
-<h2>Howdy, G!</h2>
-<p>Welcome to the inner working of the BHF. This is where all the important stuff happens.</p>
-<div class="status" id="status">Your local content editor is ready.</div>
-<strong>CONTENT ITEMS: <span id="total">0</span></strong>
-</div>
 
 <div class="panel">
-<h2>📦 Content Department</h2>
-<label for="section">SELECT A DEPARTMENT</label>
-<select id="section">
-<option value="announcements">Homepage Announcements</option>
-<option value="trivia">Trivia Questions</option>
-<option value="quotes">Guess Who - Family Quotes</option>
-<option value="mystery">Mystery Photos</option>
-<option value="memories">Memory Lane</option>
-<option value="family">Family Files</option>
-<option value="nc">North Carolina Geography</option>
-<option value="local">Local Yokel</option>
-<option value="surprises">Surprise Me</option>
-</select>
+  <h2>Howdy, G!</h2>
+
+  <p>
+    Welcome to the inner working of the BHF.
+    This is where all the important stuff happens.
+  </p>
+
+  <div class="status" id="status">
+    Your local content editor is ready.
+  </div>
+
+  <strong>
+    CONTENT ITEMS: <span id="total">0</span>
+  </strong>
 </div>
 
-<div class="panel">
-<h2 id="form-title">Add New Content</h2>
-<form id="editor">
-<input type="hidden" id="editId">
-<label for="title">TITLE / NAME</label>
-<input id="title" placeholder="Give this entry a name">
-<label for="category">CATEGORY / LABEL</label>
-<input id="category" placeholder="Example: Family Trivia">
-<label for="question">QUESTION / MAIN TEXT</label>
-<textarea id="question" placeholder="Enter your question, story, quote, or announcement"></textarea>
-<label for="answer">ANSWER / DESCRIPTION</label>
-<textarea id="answer" placeholder="Enter the answer or additional information"></textarea>
-<label for="date">DATE (OPTIONAL)</label>
-<input id="date" type="date">
-<label for="photo">ADD A PHOTOGRAPH (OPTIONAL)</label>
-<input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-<p class="muted">For best results, use photographs smaller than 1 MB.</p>
-<div id="preview" class="preview hidden"></div>
-<div class="actions">
-<button type="submit" id="saveButton">SAVE CONTENT</button>
-<button type="button" class="blue" id="clearButton">CLEAR FORM</button>
-</div>
-</form>
-</div>
 
 <div class="panel">
-<h2>📋 What's in the Fridge?</h2>
-<div id="entries"></div>
+  <h2>📦 Content Department</h2>
+
+  <label for="section">SELECT A DEPARTMENT</label>
+
+  <select id="section">
+    <option value="announcements">Homepage Announcements</option>
+    <option value="trivia">Trivia Questions</option>
+    <option value="quotes">Guess Who - Family Quotes</option>
+    <option value="mystery">Mystery Photos</option>
+    <option value="memories">Memory Lane</option>
+    <option value="family">Family Files</option>
+    <option value="nc">North Carolina Geography</option>
+    <option value="local">Local Yokel</option>
+    <option value="surprises">Surprise Me</option>
+  </select>
 </div>
 
+
 <div class="panel">
-<h2>💾 Backup & Publishing</h2>
-<p>
-  Download your content.json publish file.
-  Upload it to your GitHub repository to update
-  Boot Hill Fridge.
-</p>
-<button id="exportButton">DOWNLOAD PUBLISH FILE</button>
-<hr>
-<label for="importFile">RESTORE A PREVIOUS BACKUP</label>
-<input type="file" id="importFile" accept=".json,application/json">
-<button class="blue" id="importButton">IMPORT BACKUP</button>
-<p class="muted">Your working content is stopastelblue in this browser.
-  Download and save backups regularly.
-  Upload your published content.json to GitHub.</p>
+  <h2 id="form-title">Add New Content</h2>
+
+  <form id="editor">
+
+    <input type="hidden" id="editId">
+
+    <label for="title">TITLE / NAME</label>
+    <input id="title" placeholder="Give this entry a name">
+
+    <label for="category">CATEGORY / LABEL</label>
+    <input id="category" placeholder="Example: Family Trivia">
+
+    <label for="question">QUESTION / MAIN TEXT</label>
+    <textarea id="question"
+      placeholder="Enter your question, story, quote, or announcement"></textarea>
+
+    <label for="answer">ANSWER / DESCRIPTION</label>
+    <textarea id="answer"
+      placeholder="Enter the answer or additional information"></textarea>
+
+    <label for="date">DATE (OPTIONAL)</label>
+    <input id="date" type="date">
+
+    <label for="photo">ADD A PHOTOGRAPH (OPTIONAL)</label>
+    <input id="photo" type="file"
+      accept="image/jpeg,image/png,image/webp,image/gif">
+
+    <p class="muted">
+      For best results, use photographs smaller than 1 MB.
+    </p>
+
+    <div id="preview" class="preview hidden"></div>
+
+    <div class="actions">
+      <button type="submit" id="saveButton">
+        SAVE CONTENT
+      </button>
+
+      <button type="button" class="blue" id="clearButton">
+        CLEAR FORM
+      </button>
+    </div>
+
+  </form>
 </div>
+
+
+<div class="panel">
+  <h2>📋 What's in the Fridge?</h2>
+  <div id="entries"></div>
+</div>
+
+
+<div class="panel">
+  <h2>💾 Backup & Publishing</h2>
+
+  <p>
+    Download your content.json publish file.
+    Upload it to your GitHub repository to update
+    Boot Hill Fridge.
+  </p>
+
+  <button id="exportButton">
+    DOWNLOAD PUBLISH FILE
+  </button>
+
+  <hr>
+
+  <label for="importFile">
+    RESTORE A PREVIOUS BACKUP
+  </label>
+
+  <input type="file" id="importFile"
+    accept=".json,application/json">
+
+  <button class="blue" id="importButton">
+    IMPORT BACKUP
+  </button>
+
+  <p class="muted">
+    Your working content is stored in this browser.
+    Download and save backups regularly.
+    Upload your published content.json to GitHub.
+  </p>
+</div>
+
 </main>
-<footer>★ THE BHF CONTROL CENTER ★<br>Enjoy!.</footer>
+
+<footer>
+  ★ THE BHF CONTROL CENTER ★<br>
+  Enjoy!.
+</footer>
+
 
 <script>
+
+"use strict";
+
 const KEY = "bhf-control-room-v1";
 
 const defaults = {
@@ -148,8 +341,66 @@ let selectedPhoto = "";
 
 const $ = id => document.getElementById(id);
 
+
+// GENERATE UNIQUE ENTRY IDS
+
+function createId() {
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2,10);
+}
+
+
+// KEEP THE CURRENT PAGE POSITION
+
+function preserveScroll(callback) {
+  const position = window.scrollY;
+
+  callback();
+
+  requestAnimationFrame(() => {
+    window.scrollTo({
+      top: position,
+      behavior: "instant"
+    });
+  });
+}
+
+
+// NORMALIZE SAVED DATA
+
+function normalizeData(source) {
+
+  const result = {};
+
+  Object.keys(defaults).forEach(key => {
+
+    const items = source[key];
+
+    result[key] = Array.isArray(items)
+      ? items.map(item => ({
+          ...item,
+          id: item.id || createId(),
+          title: item.title || "",
+          category: item.category || "",
+          question: item.question || "",
+          answer: item.answer || "",
+          date: item.date || "",
+          photo: item.photo || ""
+        }))
+      : [];
+
+  });
+
+  return result;
+}
+
+
+// LOAD SAVED DATA
+
 function loadData() {
+
   try {
+
     const saved = localStorage.getItem(KEY);
 
     if (!saved) {
@@ -158,7 +409,11 @@ function loadData() {
 
     const parsed = JSON.parse(saved);
 
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    if (
+      !parsed ||
+      typeof parsed !== "object" ||
+      Array.isArray(parsed)
+    ) {
       console.warn("Invalid BHF saved data.");
       return normalizeData({});
     }
@@ -166,70 +421,105 @@ function loadData() {
     return normalizeData(parsed);
 
   } catch (error) {
+
     console.error("BHF storage loading error:", error);
+
     return normalizeData({});
   }
 }
 
+
+// SAVE DATA
+
 function saveData() {
+
   try {
+
     localStorage.setItem(KEY, JSON.stringify(data));
 
     updateTotal();
+
     return true;
 
   } catch (error) {
+
     console.error("BHF storage saving error:", error);
 
     alert(
-      "Unable to save content. Your browser storage may be full or unavailable. Download a backup if possible."
+      "Unable to save content. Browser storage may be full or unavailable. Download a backup if possible."
     );
 
     return false;
   }
 }
 
+
+// CURRENT DEPARTMENT
+
 function section() {
   return $("section").value;
 }
+
+
+// STATUS MESSAGE
 
 function status(message) {
   $("status").textContent = message;
 }
 
+
+// UPDATE TOTAL
+
 function updateTotal() {
+
   $("total").textContent = Object.values(data)
     .reduce((total, items) => total + items.length, 0);
+
 }
 
+
+// DISPLAY ENTRIES
+
 function showItems() {
+
   const container = $("entries");
+
   container.replaceChildren();
 
   const items = data[section()];
 
   if (!items.length) {
+
     container.textContent =
       "Nothing here yet. Time to stock the fridge!";
+
     return;
   }
 
   items.forEach(item => {
+
     const div = document.createElement("div");
+
     div.className = "item";
 
     const heading = document.createElement("h3");
+
     heading.textContent =
       item.title || item.question || "Untitled entry";
 
     div.appendChild(heading);
 
+
     if (item.photo) {
+
       const img = document.createElement("img");
+
       img.src = item.photo;
       img.alt = item.title || "BHF photograph";
+
       div.appendChild(img);
     }
+
 
     [
       item.category,
@@ -237,274 +527,515 @@ function showItems() {
       item.answer,
       item.date
     ].filter(Boolean).forEach(value => {
+
       const p = document.createElement("p");
+
       p.textContent = value;
+
       div.appendChild(p);
+
     });
 
+
     const actions = document.createElement("div");
+
     actions.className = "actions";
 
+
     const edit = document.createElement("button");
+
+    edit.type = "button";
     edit.textContent = "EDIT";
+
     edit.onclick = () => editItem(item.id);
 
+
     const del = document.createElement("button");
+
+    del.type = "button";
     del.textContent = "DELETE";
     del.className = "danger";
+
     del.onclick = () => deleteItem(item.id);
 
+
     actions.append(edit, del);
+
     div.appendChild(actions);
 
     container.appendChild(div);
+
   });
+
 }
 
+
+// CLEAR FORM ONLY
+
 function clearForm() {
+
   $("editor").reset();
+
   $("editId").value = "";
 
   $("form-title").textContent = "Add New Content";
+
   $("saveButton").textContent = "SAVE CONTENT";
 
   $("preview").replaceChildren();
+
   $("preview").classList.add("hidden");
 
   selectedPhoto = "";
+
 }
 
+
+// EDIT ENTRY
+
 function editItem(id) {
-  const item = data[section()].find(x => x.id === id);
+
+  const item = data[section()].find(
+    x => String(x.id) === String(id)
+  );
+
   if (!item) return;
 
   $("editId").value = id;
+
   $("title").value = item.title || "";
+
   $("category").value = item.category || "";
+
   $("question").value = item.question || "";
+
   $("answer").value = item.answer || "";
+
   $("date").value = item.date || "";
 
   selectedPhoto = item.photo || "";
 
+
   $("form-title").textContent = "Edit Content";
+
   $("saveButton").textContent = "UPDATE CONTENT";
+
 
   $("preview").replaceChildren();
 
+
   if (selectedPhoto) {
+
     const img = document.createElement("img");
+
     img.src = selectedPhoto;
+
     img.alt = "Current photograph";
 
     $("preview").appendChild(img);
+
     $("preview").classList.remove("hidden");
+
   }
 
-  $("editor").scrollIntoView({behavior:"smooth"});
+
+  $("editor").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
 }
 
+
+// PHOTO UPLOAD
+
 $("photo").addEventListener("change", event => {
+
   const file = event.target.files[0];
+
   if (!file) return;
 
+
   if (file.size > 1024 * 1024) {
+
     alert("Please choose a photo smaller than 1 MB.");
+
     event.target.value = "";
+
     return;
   }
 
+
   if (!file.type.startsWith("image/")) {
+
     alert("Please choose a valid image.");
+
     event.target.value = "";
+
     return;
   }
+
 
   const reader = new FileReader();
 
+
   reader.onload = () => {
+
     selectedPhoto = reader.result;
 
     $("preview").replaceChildren();
 
     const img = document.createElement("img");
+
     img.src = selectedPhoto;
+
     img.alt = "Selected photograph";
 
     $("preview").appendChild(img);
+
     $("preview").classList.remove("hidden");
+
   };
 
+
+  reader.onerror = () => {
+
+    alert("Unable to read this photograph. Please try again.");
+
+  };
+
+
   reader.readAsDataURL(file);
+
 });
 
 
+// SAVE NEW OR UPDATED CONTENT
+
 $("editor").addEventListener("submit", event => {
+
   event.preventDefault();
 
+  const savedScrollPosition = window.scrollY;
+
   const key = section();
+
   const id = $("editId").value.trim();
 
+
   const existingIndex = id
-    ? data[key].findIndex(item => String(item.id) === id)
+    ? data[key].findIndex(
+        item => String(item.id) === id
+      )
     : -1;
 
+
   const item = {
-    id: existingIndex >= 0 ? id : createId(),
+
+    id: existingIndex >= 0
+      ? data[key][existingIndex].id
+      : createId(),
 
     title: $("title").value.trim(),
+
     category: $("category").value.trim(),
+
     question: $("question").value.trim(),
+
     answer: $("answer").value.trim(),
+
     date: $("date").value,
 
     photo: selectedPhoto ||
-      (existingIndex >= 0 ? data[key][existingIndex].photo : "") ||
+      (existingIndex >= 0
+        ? data[key][existingIndex].photo
+        : "") ||
       ""
+
   };
 
-  if (!item.title && !item.question && !item.answer) {
+
+  if (
+    !item.title &&
+    !item.question &&
+    !item.answer
+  ) {
+
     alert("Please enter some content first.");
+
     return;
   }
 
+
   const previous = data;
+
   const updatedItems = [...data[key]];
 
+
   if (existingIndex >= 0) {
+
     updatedItems[existingIndex] = item;
+
   } else {
+
     updatedItems.push(item);
+
   }
+
 
   data = {
     ...data,
     [key]: updatedItems
   };
 
+
   if (!saveData()) {
+
     data = previous;
+
     return;
   }
 
+
   clearForm();
+
   showItems();
 
   status("Content saved successfully!");
+
+
+  requestAnimationFrame(() => {
+
+    window.scrollTo({
+      top: savedScrollPosition,
+      behavior:"instant"
+    });
+
+  });
+
 });
 
 
+// DELETE ENTRY
+
 function deleteItem(id) {
+
   if (!confirm("Are you sure you want to remove this item?")) {
     return;
   }
 
+  const savedScrollPosition = window.scrollY;
+
   const key = section();
+
   const previous = data;
+
 
   data = {
     ...data,
-    [key]: data[key].filter(x => x.id !== id)
+    [key]: data[key].filter(
+      x => String(x.id) !== String(id)
+    )
   };
 
+
   if (!saveData()) {
+
     data = previous;
+
     return;
   }
 
+
   showItems();
+
   status("Item removed.");
+
+
+  requestAnimationFrame(() => {
+
+    window.scrollTo({
+      top:savedScrollPosition,
+      behavior:"instant"
+    });
+
+  });
+
 }
 
+
+// EXPORT BACKUP
+
 function exportData() {
+
   const blob = new Blob(
     [JSON.stringify(data, null, 2)],
     {type:"application/json"}
   );
 
+
   const url = URL.createObjectURL(blob);
 
   const link = document.createElement("a");
+
   link.href = url;
+
   link.download = "content.json";
 
+
   document.body.appendChild(link);
+
   link.click();
+
   link.remove();
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
+
 
   status(
     "Publish file downloaded! Upload content.json to GitHub."
   );
+
 }
 
+
+// IMPORT BACKUP
+
 function importData() {
+
   const file = $("importFile").files[0];
 
+
   if (!file) {
+
     alert("Choose a backup file first.");
+
     return;
   }
+
 
   if (!confirm(
     "Importing replaces all current content. Continue?"
   )) {
+
     return;
   }
 
+
   const reader = new FileReader();
 
+
   reader.onload = () => {
+
     try {
+
       const imported = JSON.parse(reader.result);
+
 
       if (
         !imported ||
         typeof imported !== "object" ||
         Array.isArray(imported)
       ) {
+
         throw new Error("Invalid backup");
+
       }
+
 
       const updated = normalizeData(imported);
 
-      
       const previous = data;
+
       data = updated;
 
+
       if (!saveData()) {
+
         data = previous;
+
         return;
       }
 
+
       clearForm();
+
       showItems();
 
       status("Backup imported successfully!");
 
+      $("importFile").value = "";
+
+
     } catch (error) {
+
+      console.error("Backup import error:", error);
+
       alert(
         "That file doesn't appear to be a valid BHF backup."
       );
+
     }
+
   };
 
+
+  reader.onerror = () => {
+
+    alert("Unable to read the backup file.");
+
+  };
+
+
   reader.readAsText(file);
+
 }
 
+
+// DEPARTMENT CHANGE
+
 $("section").addEventListener("change", () => {
+
+  const savedScrollPosition = window.scrollY;
+
   clearForm();
+
   showItems();
+
+
+  requestAnimationFrame(() => {
+
+    window.scrollTo({
+      top:savedScrollPosition,
+      behavior:"instant"
+    });
+
+  });
+
 });
 
-$("clearButton").addEventListener("click", clearForm);
+
+// BUTTONS
+
+$("clearButton").addEventListener("click", () => {
+  clearForm();
+});
+
 $("exportButton").addEventListener("click", exportData);
+
 $("importButton").addEventListener("click", importData);
 
+
+// INITIAL DISPLAY
+
 updateTotal();
+
 showItems();
+
 </script>
+
 </body>
 </html>
-
