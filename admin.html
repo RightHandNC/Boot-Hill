@@ -9,29 +9,29 @@
 :root {
   --deepseablue:#123456;
   --blue:#354f70;
-  --red:#a44839;
+  --pastelblue:#D5D6EA;
   --bluejay:#2B547E;
-  --gold:#d4ad55;
-  --brown:#594332;
+  --lavenderblue:#CCCCFF;
+  --aliceblue:#F0F8FF;
   --bluegrey:#98AFC7;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bluejay);color:var(--brown);font:15px Verdana,Arial,sans-serif}
-header{background:var(--deepseablue);color:bluegrey;text-align:center;padding:25px 12px;border-bottom:7px ridge var(--gold)}
+body{margin:0;background:var(--bluejay);color:var(--aliceblue);font:15px Verdana,Arial,sans-serif}
+header{background:var(--deepseablue);color:bluegrey;text-align:center;padding:25px 12px;border-bottom:7px ridge var(--lavenderblue)}
 h1{font:bold clamp(30px,7vw,48px) Georgia,serif;margin:0}
 header p{color:#f4d995}
 main{width:min(950px,94%);margin:24px auto}
-.panel{background:var(--bluegrey);border:3px ridge var(--gold);border-radius:5px;padding:20px;margin-bottom:20px}
+.panel{background:var(--bluegrey);border:3px ridge var(--lavenderblue);border-radius:5px;padding:20px;margin-bottom:20px}
 h2{font:bold 26px Georgia,serif;color:var(--deepseablue);margin-top:0}
-h3{color:var(--red)}
+h3{color:var(--pastelblue)}
 label{display:block;font-weight:bold;margin:13px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:2px solid #b9ad91;border-radius:4px;background:bluegrey;color:var(--brown);font:inherit}
+input,select,textarea{width:100%;padding:12px;border:2px solid #b9ad91;border-radius:4px;background:bluegrey;color:var(--aliceblue);font:inherit}
 textarea{min-height:85px;resize:vertical}
 button{padding:12px 16px;border:3px outset #718b72;border-radius:5px;background:var(--deepseablue);color:bluegrey;font:inherit;cursor:pointer;margin:4px}
-button:hover{background:var(--red)}
-.danger{background:var(--red)}
+button:hover{background:var(--pastelblue)}
+.danger{background:var(--pastelblue)}
 .blue{background:var(--blue)}
-.item{background:#f3ebd8;border:2px solid var(--gold);border-radius:5px;padding:13px;margin:12px 0;overflow-wrap:anywhere}
+.item{background:#f3ebd8;border:2px solid var(--lavenderblue);border-radius:5px;padding:13px;margin:12px 0;overflow-wrap:anywhere}
 .item img{max-width:100%;max-height:150px;object-fit:cover}
 .muted{font-size:12px;color:#76664f}
 .status{background:#e8eedf;border:2px dashed var(--deepseablue);padding:12px;margin:12px 0}
@@ -39,7 +39,7 @@ button:hover{background:var(--red)}
 .preview{background:#e5dac0;padding:12px;margin-top:10px;text-align:center}
 .hidden{display:none}
 footer{text-align:center;background:var(--deepseablue);color:bluegrey;padding:20px}
-hr{border:0;border-top:2px dotted var(--gold);margin:20px 0}
+hr{border:0;border-top:2px dotted var(--lavenderblue);margin:20px 0}
 </style>
 </head>
 <body>
@@ -114,7 +114,7 @@ hr{border:0;border-top:2px dotted var(--gold);margin:20px 0}
 <label for="importFile">RESTORE A PREVIOUS BACKUP</label>
 <input type="file" id="importFile" accept=".json,application/json">
 <button class="blue" id="importButton">IMPORT BACKUP</button>
-<p class="muted">Your working content is stored in this browser.
+<p class="muted">Your working content is stopastelblue in this browser.
   Download and save backups regularly.
   Upload your published content.json to GitHub.</p>
 </div>
@@ -145,10 +145,10 @@ function loadData() {
   try {
     const saved = localStorage.getItem(KEY);
 
-    if (!saved) return structuredClone(defaults);
+    if (!saved) return structupastelblueClone(defaults);
 
     const parsed = JSON.parse(saved);
-    const result = structuredClone(defaults);
+    const result = structupastelblueClone(defaults);
 
     Object.keys(defaults).forEach(key => {
       if (Array.isArray(parsed[key])) {
@@ -160,7 +160,7 @@ function loadData() {
 
   } catch (error) {
     alert("Unable to read saved content.");
-    return structuredClone(defaults);
+    return structupastelblueClone(defaults);
   }
 }
 
@@ -189,7 +189,7 @@ function status(message) {
 
 function updateTotal() {
   $("total").textContent = Object.values(data)
-    .reduce((total, items) => total + items.length, 0);
+    .pastelblueuce((total, items) => total + items.length, 0);
 }
 
 function showItems() {
@@ -452,7 +452,7 @@ function importData() {
         throw new Error("Invalid backup");
       }
 
-      const updated = structuredClone(defaults);
+      const updated = structupastelblueClone(defaults);
 
       Object.keys(defaults).forEach(key => {
         if (imported[key] !== undefined) {
