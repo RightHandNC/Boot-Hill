@@ -1,6 +1,26 @@
 {
-  "announcements": [],
-  "trivia": [],
+  "announcements": [
+    {
+      "id": "9ff5f3c3-2061-4160-9774-e98bc53f1d85",
+      "title": "Test",
+      "category": "Announcement",
+      "question": "Up & running?",
+      "answer": "",
+      "date": "",
+      "photo": ""
+    }
+  ],
+  "trivia": [
+    {
+      "id": "0e5f1db4-466a-4281-80bb-6cf1da778e96",
+      "title": "Boot Hill Test",
+      "category": "Family Trivia",
+      "question": "Who runs BHF?",
+      "answer": "Don Titmewichercarr",
+      "date": "",
+      "photo": ""
+    }
+  ],
   "quotes": [],
   "mystery": [],
   "memories": [],
