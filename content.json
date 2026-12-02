@@ -1,31 +1,127 @@
 {
-  "announcements": [
-    {
-      "id": "9ff5f3c3-2061-4160-9774-e98bc53f1d85",
-      "title": "Test",
-      "category": "Announcement",
-      "question": "Up & running?",
-      "answer": "",
-      "date": "",
-      "photo": ""
-    }
-  ],
+  "announcements": [],
   "trivia": [
     {
-      "id": "0e5f1db4-466a-4281-80bb-6cf1da778e96",
-      "title": "Boot Hill Test",
+      "id": "398c0546-30d8-4864-ba0c-969aad54fc11",
+      "title": "Lily's Birthday",
       "category": "Family Trivia",
-      "question": "Who runs BHF?",
-      "answer": "Don Titmewichercarr",
+      "question": "When is Lily's birthday?",
+      "answer": "03/01/2016",
+      "date": "",
+      "photo": ""
+    },
+    {
+      "id": "51754d23-bd26-4f65-897c-7bc157641d08",
+      "title": "How Many Cups In A Gallon?",
+      "question": "How many cups are in a gallon?",
+      "answer": "16 in a gallon, 4 in a quart, and 2 in a pint.",
+      "date": "",
+      "photo": ""
+    },
+    {
+      "id": "d38d6bbd-01a6-4876-905e-31e89b443e31",
+      "title": "Octopush",
+      "question": "Octopush is a name for what unusual aquatic sport?",
+      "answer": "Underwater hockey",
       "date": "",
       "photo": ""
     }
   ],
-  "quotes": [],
-  "mystery": [],
+  "guess": [
+    {
+      "id": "e9784d11-bf04-4e6e-a6fd-94022f07fc7e",
+      "title": "Murderous Sami",
+      "question": "\"I love that murder is making a comeback!\"",
+      "answer": "~ Samantha",
+      "date": "",
+      "photo": ""
+    },
+    {
+      "id": "d5ad90f6-7b04-4465-8fff-72ed12231fb1",
+      "title": "Christmas V Gay Shit",
+      "question": "\"I love Christmas! I hate ___ ____.\"  ~ Samantha",
+      "answer": "\"gay shit\"",
+      "date": "",
+      "photo": ""
+    },
+    {
+      "id": "8c9de6d1-121f-46d0-9075-88ce2ce06396",
+      "title": "Mex-EE-co",
+      "question": "\"Mexeeco\" ~ Greg",
+      "answer": "(Mexico)",
+      "date": "",
+      "photo": ""
+    }
+  ],
   "memories": [],
-  "family": [],
-  "nc": [],
-  "local": [],
-  "surprises": []
+  "nc": [
+    {
+      "id": "9927214c-36af-4251-bd8d-8f088bf1f77d",
+      "title": "Only State With An Official ___",
+      "question": "North Carolina is the only state with an official state ___\n\nA) state caterpillar             B) state soft drink\nC) state art medium           D) state dinosaur",
+      "answer": "C) state art medium; clay",
+      "date": "",
+      "photo": ""
+    },
+    {
+      "id": "978f424f-65cf-4e81-8de5-da2877619076",
+      "title": "3 NC Regions",
+      "question": "What are the three distinct geographical regions that divide NC?",
+      "answer": "The Mountains (23 counties), Piedmont (37 counties), and Coastal Plains (40 counties & 45% of NC's landmass).",
+      "date": "",
+      "photo": ""
+    },
+    {
+      "id": "f6fc520d-d034-4e70-8dc2-012d3524317c",
+      "title": "Big Businesses",
+      "question": "Which of the following businesses was NOT started in North Carolina?\nA) Pepsi        B) Wrangler Jeans\nC) Lowe's      D) Cracker Barrel",
+      "answer": "Cracker Barrel was started in Lebanon, TN in 1969.",
+      "date": "",
+      "photo": ""
+    }
+  ],
+  "local": [
+    {
+      "id": "7617cce5-28dc-4ede-a103-3da9b8ec3877",
+      "title": "Food Lion",
+      "question": "There are two Food Lions within 30 minutes of here:\n733 E Main St, Jefferson, NC 28640 - 21min (14.1mi)\n381 S Main St Ste 508, Sparta, NC 28675 - 26min (15.5mi)",
+      "answer": "The next closest large grocery store is a Food City 25min away in Independence, VA.",
+      "date": "",
+      "photo": ""
+    },
+    {
+      "id": "f9c1c465-98fc-4167-8cbd-b799020694b8",
+      "title": "New River State Park",
+      "question": "The New River State Park is over the bridge then about 10min south",
+      "answer": "It has short walking/hiking trails & river access.",
+      "date": "",
+      "photo": ""
+    }
+  ],
+  "surprises": [
+    {
+      "id": "d97d516d-8805-4012-9fe0-d44a62291d58",
+      "title": "NYT Connections",
+      "question": "NYT Connections Link",
+      "answer": "https://www.nytimes.com/games/connections",
+      "date": "",
+      "photo": ""
+    },
+    {
+      "id": "9084b9f1-1b18-494f-8b11-2502a4a5ae46",
+      "title": "Deep Sea Scroller",
+      "question": "Curious about life in the darkest depths of the ocean?",
+      "answer": "https://neal.fun/deep-sea/\n1m = 3.28ft",
+      "date": "",
+      "photo": ""
+    },
+    {
+      "id": "75495ac5-02d4-44b2-9f5a-19fde0d066cd",
+      "title": "ZoomQuilt",
+      "question": "Endless Zoom Art: https://zoomquilt.org/",
+      "answer": "It just keeps going!",
+      "date": "",
+      "photo": ""
+    }
+  ]
 }
