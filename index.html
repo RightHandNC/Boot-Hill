@@ -529,19 +529,32 @@ footer {
 <section id="guess" class="page hidden">
   <div class="panel">
     <h2>Guess Who (or What)?</h2>
-
     <p>
       A collection of family sayings, questionable quotes,
       mystery photographs, and things that may or may not
       look familiar.
     </p>
 
-    <div id="quote-list"></div>
+    <div class="question">
+      <p id="guess-category" class="small-note"></p>
 
-    <p class="small-note">
-      Family quotes and mystery photographs will be added
-      as we collect them.
-    </p>
+      <div id="guess-text" class="question-text"></div>
+
+      <div id="guess-answer" class="answer"
+           aria-live="polite"></div>
+    </div>
+
+    <div class="controls">
+      <button class="big-button"
+              onclick="reveal('guess')">
+        REVEAL ANSWER
+      </button>
+
+      <button class="big-button secondary"
+              onclick="nextQuestion('guess')">
+        NEXT
+      </button>
+    </div>
   </div>
 </section>
 
@@ -655,8 +668,13 @@ const emptyContent = {
 };
 
 let content = {...emptyContent};
-let current = {trivia: 0, nc: 0};
-let activeQuestions = {trivia: [], nc: []};
+let current = {trivia: 0, nc: 0, guess: 0};
+
+let activeQuestions = {
+  trivia: [],
+  nc: [],
+  guess: []
+};
 
 const el = id => document.getElementById(id);
 
@@ -709,10 +727,10 @@ function makeCard(item) {
     const answer = makeText("div", item.answer, "answer");
 
     const button = makeText(
-      "button",
-      "REVEAL ANSWER",
-      "big-button"
-    );
+  "button",
+  targetId === "local-list" ? "SEE MORE" : "REVEAL ANSWER",
+  "big-button"
+);
 
     button.type = "button";
 
@@ -862,8 +880,9 @@ async function connectBHF() {
     console.error("BHF content loading error:", error);
   }
 
-  activeQuestions.trivia = content.trivia;
-  activeQuestions.nc = content.nc;
+activeQuestions.trivia = content.trivia;
+activeQuestions.nc = content.nc;
+activeQuestions.guess = content.guess;
 
   renderList(
     "announcements",
@@ -871,11 +890,7 @@ async function connectBHF() {
     "No announcements yet. Stay tuned!"
   );
 
-  renderList(
-  "guess",
-  "quote-list",
-  "No family quotes or mystery photographs have been added yet."
-);
+  displayQuestion("guess");
 
   renderList(
     "memories",
