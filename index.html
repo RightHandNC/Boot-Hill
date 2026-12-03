@@ -376,24 +376,18 @@ footer {
 <section id="guess" class="page hidden">
   <div class="panel">
     <h2>Guess Who (or What)?</h2>
+
     <p>
       A collection of family sayings, questionable quotes,
-      and things that may or may not look familiar.
+      mystery photographs, and things that may or may not
+      look familiar.
     </p>
 
-    <div class="question">
-      <h3>WHO SAID THAT?</h3>
-      <div id="quote-list"></div>
-      <button class="big-button" onclick="reveal('quote')">
-        REVEAL WHO SAID IT
-      </button>
-    </div>
-
-   <div id="mystery-list"></div>
-    </div>
+    <div id="quote-list"></div>
 
     <p class="small-note">
-      Family quotes and mystery photos will be added as we collect them.
+      Family quotes and mystery photographs will be added
+      as we collect them.
     </p>
   </div>
 </section>
@@ -414,8 +408,6 @@ footer {
 
 <hr>
 
-<h3>📜 THE FAMILY FILES</h3>
-<div id="family-list"></div>
   </div>
 </section>
 
@@ -444,7 +436,6 @@ footer {
       </button>
     </div>
 
-    <div id="nc-extra"></div>
   </div>
 </section>
 
@@ -505,7 +496,6 @@ const emptyContent = {
   trivia: [],
   guess: [],
   memories: [],
-  family: [],
   nc: [],
   local: [],
   surprises: []
@@ -663,12 +653,12 @@ function nextQuestion(type) {
 function randomQuestion() {
   const pool = [
     ...content.trivia,
-    ...content.nc,
-    ...content.guess,
-    ...content.memories,
-    ...content.family,
-    ...content.local,
-    ...content.surprises
+  ...content.nc,
+  ...content.guess,
+  ...content.memories,
+  ...content.local,
+  ...content.surprises,
+  ...content.announcements
   ];
 
   if (!pool.length) {
@@ -729,16 +719,10 @@ async function connectBHF() {
   );
 
   renderList(
-    "quotes",
-    "quote-list",
-    "No family quotes have been added yet."
-  );
-
-  renderList(
-    "mystery",
-    "mystery-list",
-    "No mystery photographs have been added yet."
-  );
+  "guess",
+  "quote-list",
+  "No family quotes or mystery photographs have been added yet."
+);
 
   renderList(
     "memories",
@@ -746,17 +730,6 @@ async function connectBHF() {
     "No memories have been added yet."
   );
 
-  renderList(
-    "family",
-    "family-list",
-    "No family files have been added yet."
-  );
-
-  renderList(
-    "nc",
-    "nc-extra",
-    "No North Carolina questions have been added yet."
-  );
 
   renderList(
     "local",
