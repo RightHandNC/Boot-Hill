@@ -726,11 +726,20 @@ function makeCard(item) {
   if (item.answer) {
     const answer = makeText("div", item.answer, "answer");
 
-    const button = makeText(
+  const button = makeText(
   "button",
-  targetId === "local-list" ? "SEE MORE" : "REVEAL ANSWER",
+  "REVEAL ANSWER",
   "big-button"
 );
+
+button.type = "button";
+
+button.addEventListener("click", () => {
+  answer.classList.toggle("visible");
+});
+
+card.appendChild(button);
+card.appendChild(answer);
 
     button.type = "button";
 
@@ -762,12 +771,18 @@ function renderList(key, targetId, message) {
   const items = content[key] || [];
 
   if (!items.length) {
-    container.appendChild(makeText("div", message, "placeholder"));
+    container.appendChild(
+      makeText("div", message, "placeholder")
+    );
     return;
   }
 
   items.forEach(item => {
-    container.appendChild(makeCard(item));
+    try {
+      container.appendChild(makeCard(item));
+    } catch (error) {
+      console.error("BHF card error:", error);
+    }
   });
 }
 
